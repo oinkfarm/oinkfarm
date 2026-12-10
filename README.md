@@ -4,6 +4,11 @@ I build trading systems and investigate the gaps between what an exchange report
 
 **[Try Execution Lab](https://oinkfarm.github.io/execution-lab/)** · [Read the code](https://github.com/oinkfarm/execution-lab) · [Portfolio](https://michael-celary.lemonycustard6.chatgpt.site/)
 
+## More tools
+
+- [Account Lab](https://oinkfarm.github.io/account-lab/) · Change fees and funding assumptions and watch how open P&L changes the result across three synthetic accounts. [Source](https://github.com/oinkfarm/account-lab)
+- [Liquidity Scan](https://github.com/oinkfarm/liquidity-scan) · A read-only Python order book scanner that estimates the cost of crossing the spread at a given size.
+
 ## Two problems I’ve worked on
 
 - [One fill, two records](https://michael-celary.lemonycustard6.chatgpt.site/one-fill.html) — Every execution ID was unique. A delayed message still doubled a position in a demo ledger.
