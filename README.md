@@ -18,4 +18,4 @@ I build trading systems and investigate the gaps between what an exchange report
 
 I’m interested in engineering roles and paid projects involving exchange integrations, order reconciliation and backtest validation. My work spans Python, Rust, JavaScript and SQL. I use AI tools for development and test the results against recorded events and independent account evidence.
 
-[Email me](mailto:m@celary.eu)
+[Email me](mailto:m@celary.eu) · [LinkedIn](https://www.linkedin.com/in/mcelary/) · [X](https://x.com/quantismichael)
