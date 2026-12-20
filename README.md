@@ -1,21 +1,27 @@
 # Michael Celary
 
-I build trading systems and investigate the gaps between what an exchange reports, what the ledger records and what a backtest assumes.
+I build trading systems. I’m particularly interested in the first point where a trading decision, an exchange record and an account balance stop agreeing.
 
-**[Try Execution Lab](https://oinkfarm.github.io/execution-lab/)** · [Read the code](https://github.com/oinkfarm/execution-lab) · [Portfolio](https://michael-celary.lemonycustard6.chatgpt.site/)
+**[Portfolio](https://michael-celary.lemonycustard6.chatgpt.site/)** · [Paid reviews and engineering roles](https://michael-celary.lemonycustard6.chatgpt.site/work) · [Engineering notes](https://michael-celary.lemonycustard6.chatgpt.site/#writing)
 
-## More tools
+## Try a failure case
 
-- [Account Lab](https://oinkfarm.github.io/account-lab/) · Change fees and funding assumptions and watch how open P&L changes the result across three synthetic accounts. [Source](https://github.com/oinkfarm/account-lab)
-- [Liquidity Scan](https://github.com/oinkfarm/liquidity-scan) · A read-only Python order book scanner that estimates the cost of crossing the spread at a given size.
+| Question | Experiment | Inspect the work |
+| --- | --- | --- |
+| Can a filter pick the weaker trade every time and still come out ahead? | [Change the six trades in Filter Lab](https://michael-celary.lemonycustard6.chatgpt.site/filter-lab) | [Read the calculation](https://michael-celary.lemonycustard6.chatgpt.site/entry-filter) |
+| What if a fill arrives after you reconstructed the order? | [Step through Execution Lab](https://oinkfarm.github.io/execution-lab/) | [Source and tests](https://github.com/oinkfarm/execution-lab) |
+| What if costs double while every fill stays the same? | [Stress a fictional account](https://oinkfarm.github.io/account-lab/) | [Source and tests](https://github.com/oinkfarm/account-lab) |
+| How far does the visible book go at a given size? | [Try Liquidity Scan](https://github.com/oinkfarm/liquidity-scan#try-it) | [Read the Python](https://github.com/oinkfarm/liquidity-scan/blob/main/scan.py) |
 
-## Two problems I’ve worked on
+The browser examples use synthetic data. Filter Lab also works as a standalone offline file. Liquidity Scan reads public order books without account credentials.
 
-- [One fill, two records](https://michael-celary.lemonycustard6.chatgpt.site/one-fill.html) — Every execution ID was unique. A delayed message still doubled a position in a demo ledger.
-- [The stock split that broke a backtest](https://michael-celary.lemonycustard6.chatgpt.site/stock-split.html) — Three outliers in 145 trade plans exposed a mismatch between the original prices and the adjusted history.
+## Incident notes
+
+- [One fill, two records](https://michael-celary.lemonycustard6.chatgpt.site/one-fill) explains how a ledger doubled a position even though every execution ID was unique.
+- [The stock split that broke a backtest](https://michael-celary.lemonycustard6.chatgpt.site/stock-split) follows three unexpected entry prices back to an eight-for-one split.
 
 ## Work with me
 
-I’m interested in engineering roles and paid projects involving exchange integrations, order reconciliation and backtest validation. My work spans Python, Rust, JavaScript and SQL. I use AI tools for development and test the results against recorded events and independent account evidence.
+I’m open to engineering roles and scoped projects involving exchange integrations, order reconciliation and backtest validation. My work spans Python, Rust, JavaScript and SQL. I use AI tools for development and test against independent evidence.
 
-[Email me](mailto:m@celary.eu) · [LinkedIn](https://www.linkedin.com/in/mcelary/) · [X](https://x.com/quantismichael)
+[Email me](mailto:m@celary.eu) · [LinkedIn](https://www.linkedin.com/in/mcelary/) · [X](https://x.com/TraderMxx) · [RSS](https://michael-celary.lemonycustard6.chatgpt.site/feed.xml)
