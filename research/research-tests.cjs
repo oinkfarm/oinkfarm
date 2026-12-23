@@ -41,7 +41,31 @@ test('Compare scaled scores by cross multiplication. A tie stays unresolved',()=
     assert.equal(m.net,gap<0?5:gap===0?null:-2);
   }
 });
-test('All 39 slider positions render with descriptions and a verdict. Invalid values throw',()=>{
+test('Check each visible unit at the limit, including the last allowed price',()=>{
+  const units=[100,100,100,101,101,101,101,102,102,102,102,102,102];
+  for(let n=1;n<=13;n++){
+    const m=compute('depth',n), within=units.slice(0,n).filter(p=>p<=101);
+    assert.deepEqual(m.asks,[[100,3],[101,4],[102,6]]);
+    assert.equal(m.limit,101);
+    assert.equal(m.covered,within.length);
+    assert.equal(m.short,n-within.length);
+    assert.deepEqual(m.take,[100,101,102].map(p=>within.filter(got=>got===p).length));
+    assert.equal(m.cost,within.reduce((sum,x)=>sum+x,0));
+  }
+});
+test('Keep the unrelated miss separate and exclude the pair missing a receipt',()=>{
+  for(let n=-8;n<=8;n++){
+    const m=compute('misses',n);
+    assert.equal(m.gap,5-(6-4+n));
+    assert.equal(m.price,4);
+    assert.equal(m.unknown,1);
+    assert.equal(m.rows.length,3);
+    assert.deepEqual(m.rows.map(r=>r[3]),[-1,4,0-n]);
+    assert.deepEqual(m.rows.map(r=>r[0]),['Both filled','Price skip','Account skip']);
+    assert.equal(m.rows.reduce((s,r)=>s+r[3],0),m.gap);
+  }
+});
+test('All 69 slider positions render with descriptions and a verdict. Invalid values throw',()=>{
   let count=0;
   for(const [key,[min,max]] of Object.entries(settings)){
     for(let n=min;n<=max;n++){
@@ -53,5 +77,5 @@ test('All 39 slider positions render with descriptions and a verdict. Invalid va
     }
     for(const n of [min-1, min+.1,max+1,NaN])assert.throws(()=>compute(key,n));
   }
-  assert.equal(count,39);
+  assert.equal(count,69);
 });

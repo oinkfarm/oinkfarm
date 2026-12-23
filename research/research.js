@@ -1,9 +1,10 @@
 /* Synthetic demonstrations. No account data, third-party code or network calls.
-   All four models also run from Node. Positive and negative labels use account units. */
+   All six models also run from Node. Positive and negative labels use account units. */
 (function(){
 'use strict';
 const settings = {
-  funding:[0,8,4], fees:[0,6,3], drawdown:[88,102,90], filters:[3,10,8]
+  funding:[0,8,4], fees:[0,6,3], drawdown:[88,102,90], filters:[3,10,8],
+  depth:[1,13,10], misses:[-8,8,-7]
 };
 const sign = n => n>0?'+'+n:String(n).replace('-','−');
 function maxDrop(values) {
@@ -34,6 +35,32 @@ function compute(key,n){
     const dc=maxDrop(closed),dm=maxDrop(marked);
     return {closed,marked,dc,dm,value:String(n),stats:[['Closed drop',dc,'dash'],['Marked drop',dm,'solid']],
       verdict:dm===dc?'The drawdowns match.':dm===dc+1?'1 unit was hidden.':(dm-dc)+' units were hidden.'};
+  }
+  if(key==='depth'){
+    const limit=101,asks=[[100,3],[101,4],[102,6]];
+    let need=n,cost=0;
+    const take=[];
+    for(const [price,size] of asks){
+      const qty=price<=limit?Math.min(size,need):0;
+      take.push(qty);
+      need-=qty;
+      cost+=qty*price;
+    }
+    const covered=n-need;
+    return {limit,asks,take,cost,covered,short:need,value:String(n),
+      stats:[['Covered',covered],['Shortfall',need]],
+      verdict:need?need===1?'The eighth unit is too expensive.':need+' units are beyond the limit.':'The displayed size is enough.'};
+  }
+  if(key==='misses'){
+    // Last item awaits a cash receipt. A verified skip is zero. An unknown stays null.
+    const all=[['Both filled',6,5],['Price skip',-4,0],['Account skip',n,0],['Pending',2,null]];
+    const paired=all.filter(([,a,b])=>a!==null && b!==null);
+    const rows=paired.map(([reason,a,b])=>[reason,a,b,b-a]);
+    const gap=rows.reduce((s,r)=>s+r[3],0);
+    const price=rows.filter(([reason])=>reason==='Price skip').reduce((s,r)=>s+r[3],0);
+    return {rows,gap,price,unknown:all.length-paired.length,value:sign(n),
+      stats:[['Price skip',sign(price)],['Total gap',sign(gap)]],
+      verdict:gap<0?'The account trails despite the price skip.':gap===0?'A tie, even with +4 from the price skip.':gap===price?'The other two effects cancel.':'The price skip accounts for +4.'};
   }
   // The range of B is known before choosing. The payoffs never enter the ranking.
   const a=2/4, b=3/n, pick=a<b?'A':b<a?'B':null;
@@ -79,6 +106,34 @@ function chart(key,n,m){
           tag(x,v<0?69:Math.max(y(v)-8,17),sign(v));
       }).join('');
     label=`At ${n} basis points per unit of turnover, the four net results are ${m.net.join(', ')}.`;
+  } else if (key==='depth'){
+    const x=i=>14+52*i;
+    body=tag(12,27,'Visible offers','start','class="axis"')+tag(688,27,'Buy limit 101','end','font-weight="700"');
+    let offset=0;
+    for(const [price,qty] of m.asks){
+      const included=price<=m.limit;
+      body+=tag(x(offset+qty/2)-3,81,qty+' at '+price);
+      for(let i=0;i<qty;i++){
+        const color=offset+i>=n?'#ccd8f0':included?blue:'url(#negative)';
+        body+=`<rect x="${x(offset+i)}" y="106" width="46" height="65" fill="${color}"/>`;
+      }
+      offset+=qty;
+    }
+    body+=line(`M${x(7)-3} 51V184`,'stroke-dasharray="6 5"')+
+      line(`M14 182v13H${x(n)-6}v-13`)+
+      tag(14,242,'Requested '+n,'start','font-weight="700"')+tag(684,242,'Within limit 7','end','class="axis"');
+    label=`Offers are 3 at 100, 4 at 101, 6 at 102. Buy limit 101. Of ${n} requested, ${m.covered} are within the limit. Short by ${m.short}.`;
+  } else if (key==='misses'){
+    const cols=[12,332,508,687];
+    const tableRow=(values,y,attr='')=>values.map((v,i)=>tag(cols[i],y,v,i?'end':'start',attr)).join('');
+    body=tableRow(['Decision','Base','Guarded','Gap'],28,'class="axis"')+line('M12 47H686');
+    m.rows.forEach(([why,a,b,d],i)=>{
+      const y=86+55*i;
+      if(i===1)body+='<rect x="0" y="105" width="698" height="53" fill="#d2e0ff"/>';
+      body+=tableRow([why,sign(a),sign(b),sign(d)],y,i===1?'fill="#1033c2" font-weight="760"':'');
+    });
+    body+=line('M12 215H686')+tag(12,255,'3 of 4 paired','start','font-weight="700"')+tag(687,255,'1 receipt pending','end','class="axis"');
+    label='Guarded minus base. '+m.rows.map(([reason,a,b,d])=>reason+' '+b+' minus ('+a+') gives '+d+'.').join(' ')+' One pending receipt is excluded.';
   } else {
     body=tag(18,30,'Lower score wins','start','class="axis"')+tag(676,30,'Size ÷ range','end','class="axis"')+
       [[m.a,'A','2 ÷ 4'],[m.b,'B','3 ÷ '+n]].map(([v,name,expr],i)=>{
@@ -117,7 +172,7 @@ function update(n) {
 function restore(){
   const url=new URL(location.href);
   const v=url.searchParams.get('v');
-  range.value=v!==null && /^(0|[1-9]\d{0,2})$/.test(v) && +v>=min && +v<=max?+v:initial;
+  range.value=v!==null && url.searchParams.getAll('v').length===1 && /^(0|-?[1-9]\d{0,2})$/.test(v) && +v>=min && +v<=max?+v:initial;
   update(+range.value);
 }
 function changed(){

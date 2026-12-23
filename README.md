@@ -4,13 +4,13 @@ I build trading systems. I’m particularly interested in the first point where 
 
 **[Portfolio](https://michael-celary.lemonycustard6.chatgpt.site/)** · [Engineering profile (PDF)](https://michael-celary.lemonycustard6.chatgpt.site/michael-celary.pdf) · [Paid reviews and roles](https://michael-celary.lemonycustard6.chatgpt.site/work) · [Writing](https://michael-celary.lemonycustard6.chatgpt.site/#writing)
 
-## Four research checks you can run
+## Six research checks you can run
 
 Two demo accounts owed the same funding payment. The debits posted minutes apart. What looked like a difference in execution could disappear without a trade.
 
-[Move the funding clock](https://michael-celary.lemonycustard6.chatgpt.site/research) · [Remove slippage](https://michael-celary.lemonycustard6.chatgpt.site/research-fees) · [Reveal open losses](https://michael-celary.lemonycustard6.chatgpt.site/research-drawdown) · [Change a filter](https://michael-celary.lemonycustard6.chatgpt.site/research-filters)
+[Move the funding clock](https://michael-celary.lemonycustard6.chatgpt.site/research) · [Remove slippage](https://michael-celary.lemonycustard6.chatgpt.site/research-fees) · [Reveal open losses](https://michael-celary.lemonycustard6.chatgpt.site/research-drawdown) · [Change a filter](https://michael-celary.lemonycustard6.chatgpt.site/research-filters) · [Size an order](https://michael-celary.lemonycustard6.chatgpt.site/research-depth) · [Explain a missed trade](https://michael-celary.lemonycustard6.chatgpt.site/research-misses)
 
-[Read the models and run the Python cross-check](https://github.com/oinkfarm/oinkfarm/tree/main/research). All 39 settings use fictional inputs. The examples show what I checked and where the evidence runs out.
+[Read the models and run the Python cross-check](https://github.com/oinkfarm/oinkfarm/tree/main/research). All 69 settings use fictional inputs. The examples show what I checked and where the evidence runs out.
 
 ## Try a failure case
 
