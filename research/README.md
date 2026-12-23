@@ -1,4 +1,40 @@
-# Six checks from trading systems research
+# Trading systems research
+
+## Which trade takes the free slot?
+
+I changed the hours when a strategy could open a position. In two historical periods, deleting rows from the old log got the direction of the change right. It understated the improvement in one period and the damage in the other. The extra trades only appeared when I replayed the decisions.
+
+[The trade you add by banning an entry](https://michael-celary.lemonycustard6.chatgpt.site/trading-hours) uses a fictional morning to show where the shortcut breaks. A takes the only slot at 08:55 and closes at 09:40 for −3. B arrives at 09:10 and would close at 10:00 for −5. The original run skips B. The new rules allow entries from 09:00.
+
+| Try it | Delete rows from the old log | Replay the opportunities | What a test should catch |
+| --- | --- | --- | --- |
+| [One slot](https://michael-celary.lemonycustard6.chatgpt.site/trading-hours#experiment) | No trades, net 0 | B, net −5 | A change of +3 becomes −2. |
+| [B breaks even](https://michael-celary.lemonycustard6.chatgpt.site/trading-hours?b=0#experiment) | No trades, net 0 | B, net 0 | The exact net and change both agree. The fills differ. |
+| [Add C at 09:45](https://michael-celary.lemonycustard6.chatgpt.site/trading-hours?c=1#experiment) | C, net +7 | B, net −5 | C still meets the time rule. B occupies the slot. |
+| [Give it two slots](https://michael-celary.lemonycustard6.chatgpt.site/trading-hours?slots=2#experiment) | B, net −5 | B, net −5 | The original log already contains B. |
+
+Run these commands from this directory with Python 3.10 or later. No packages, data downloads or credentials are needed.
+
+```sh
+python3 trading_hours.py
+python3 -m unittest -v test_trading_hours
+```
+
+[The fixture](trading_hours.py) is the same file you can download from the article. To test a different engine, pass a function to `check_engine`. It receives a chronological stream of opportunities, an inclusive opening minute and a position limit. Return the IDs it admitted in order. An exit at 09:40 frees a slot for a new entry at 09:40. The 125 checks cover admission and release. This small example assumes fixed sizes, no entry ties and no partial fills.
+
+[The tests](test_trading_hours.py) include a deliberately broken adapter that starts from an export. Its first failure is at **08:56**. The first trade is now ineligible and the export has no record of B.
+
+### How often can an exact total hide the problem in this example?
+
+I tried every setting in the article. There are 31 opening minutes, 11 possible results for B, two position limits and two choices for including C. That gives **1,364 synthetic cases**.
+
+- In **330**, deleting rows and replaying select different trades. There are 15 openings from 08:56 through 09:10, one slot, 11 results and two choices for C.
+- In **15 of those 330**, the net totals still agree. B breaks even and C is absent.
+- In **225 of the 330**, the two methods point in opposite directions. Without C this happens for four results below −3. With C it happens for all eleven results. Multiply those 15 combinations by 15 opening times.
+
+These are counts of settings I designed. They tell me which errors my tests can catch. They say nothing about how often the errors occur in a market.
+
+## Six more checks from trading systems research
 
 One change at a time. Each note starts with an observation from a historical study or a demo and gives you a fictional example you can break. The code here is the same code that runs in the [public notebook](https://michael-celary.lemonycustard6.chatgpt.site/research).
 
@@ -11,7 +47,7 @@ One change at a time. Each note starts with an observation from a historical stu
 | [Can the quote cover the order?](https://michael-celary.lemonycustard6.chatgpt.site/research-depth?v=7) | Ask for seven units, then eight. Keep the price limit at 101. | The best offer remains 100. Only seven units are displayed within the limit. The eighth would cost 102. This check runs before submission. |
 | [Which skipped trade mattered?](https://michael-celary.lemonycustard6.chatgpt.site/research-misses) | Move the third base trade from −7 to +7. | The account gap goes from +10 to −4. The price refusal still adds 4. A separate account check caused the swing. Only three pairs have complete records. |
 
-## Run the checks
+### Run the six checks
 
 Use Node.js 22 or later. The independent check also needs Python 3.10 or later. Both use the standard library. Run these commands from this directory after downloading the files.
 

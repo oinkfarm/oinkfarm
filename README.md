@@ -4,6 +4,14 @@ I build trading systems. I’m particularly interested in the first point where 
 
 **[Portfolio](https://michael-celary.lemonycustard6.chatgpt.site/)** · [Engineering profile (PDF)](https://michael-celary.lemonycustard6.chatgpt.site/michael-celary.pdf) · [Paid reviews and roles](https://michael-celary.lemonycustard6.chatgpt.site/work) · [Writing](https://michael-celary.lemonycustard6.chatgpt.site/#writing)
 
+## The trade you add by banning an entry
+
+I moved the opening time to 09:00. Deleting the early trade made the result look **3 units better**. Replaying the same fictional morning made it **2 worse**. A trade that had never made it into the original log took the free slot.
+
+[Try the replay](https://michael-celary.lemonycustard6.chatgpt.site/trading-hours#experiment) · [Make the totals agree](https://michael-celary.lemonycustard6.chatgpt.site/trading-hours?b=0#experiment) · [Test an engine in Python](https://github.com/oinkfarm/oinkfarm/blob/main/research/trading_hours.py) · [See the failing shortcut](https://github.com/oinkfarm/oinkfarm/blob/main/research/test_trading_hours.py)
+
+With the second trade set to zero, both reports show the same net and the same improvement. One log is empty. The other contains a trade. That’s why my first test compares the trade IDs.
+
 ## The empty shortlist
 
 A backtest earns 18 on Monday morning, loses 12 that afternoon and earns 4 on Tuesday. Take out its best day and it keeps 4. Take out its best trade and it loses 8.
