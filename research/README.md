@@ -30,6 +30,33 @@ node -e "const {compute}=require('./research.js'); console.log(compute('funding'
 
 Look at `gap` and `net`. At minute 4 the visible balance gap is 3 and the comparable result is `null`. Change the argument to 6 and both are zero. The first state means evidence is pending. The second means both receipts are present and the two accounts are level.
 
+## Which rule passes all the checks?
+
+I started with a historical shortlist of rules that finished ahead on every market with enough data. I subtracted the best trade in each market. Then I went back to the original totals and subtracted the best day instead.
+
+Every rule still positive across all markets in both checks had at least one simulated entry larger than a whole minute’s reported volume. The rules with no execution flags all failed the best-day test in at least one market.
+
+[The empty shortlist](https://michael-celary.lemonycustard6.chatgpt.site/shortlist) uses nine invented trades on one market to show why the two lists can have no names in common.
+
+| Rule | Net after costs | Without best trade | Without best day | Largest fill relative to minute volume | Why it fails |
+| --- | ---: | ---: | ---: | ---: | --- |
+| A | +12 | +6 | +4 | 8 / 5 | The simulation filled more than the reported minute volume. |
+| B | +9 | +3 | −2 | 2 / 9 | Two wins occurred on the same day. |
+| C | +10 | −8 | +4 | 3 / 8 | A same-day loss concealed the importance of one win. |
+
+[Change volume from 5 to 8](https://michael-celary.lemonycustard6.chatgpt.site/shortlist?v=8). A clears the volume check at equality. That tells me nothing about the price available when the order arrived. A full minute’s volume becomes known too late to make the decision. Both subtractions hold all later admissions fixed.
+
+Use Python 3.10 or later in this directory. The [example](shortlist.py) and [tests](test_shortlist.py) use the standard library.
+
+```sh
+python3 shortlist.py
+python3 shortlist.py --volume 8
+python3 shortlist.py --skip trade
+python3 -m unittest -v test_shortlist
+```
+
+The check requires the **same rule ID** to pass on every requested market. A missing market stops the comparison. The tests cover all 88 browser settings, including the case where the result after subtraction is exactly zero. A separate two-market example gives each market a passing rule but leaves the intersection empty.
+
 ## What this establishes
 
 These tests reproduce the arithmetic of the fictional examples. The underlying data stays out of the repository. Each note explains the original check and its limits. The examples cannot establish how a strategy will perform.

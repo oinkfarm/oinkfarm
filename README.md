@@ -4,7 +4,15 @@ I build trading systems. I’m particularly interested in the first point where 
 
 **[Portfolio](https://michael-celary.lemonycustard6.chatgpt.site/)** · [Engineering profile (PDF)](https://michael-celary.lemonycustard6.chatgpt.site/michael-celary.pdf) · [Paid reviews and roles](https://michael-celary.lemonycustard6.chatgpt.site/work) · [Writing](https://michael-celary.lemonycustard6.chatgpt.site/#writing)
 
-## Six research checks you can run
+## The empty shortlist
+
+A backtest earns 18 on Monday morning, loses 12 that afternoon and earns 4 on Tuesday. Take out its best day and it keeps 4. Take out its best trade and it loses 8.
+
+[Change the checks](https://michael-celary.lemonycustard6.chatgpt.site/shortlist) · [Run the Python example](https://github.com/oinkfarm/oinkfarm/blob/main/research/shortlist.py) · [Inspect the tests](https://github.com/oinkfarm/oinkfarm/blob/main/research/test_shortlist.py)
+
+The example is fictional. In the historical review behind it, every rule that survived both subtractions across markets had a simulated order bigger than a whole minute’s reported volume.
+
+## Six more research checks you can run
 
 Two demo accounts owed the same funding payment. The debits posted minutes apart. What looked like a difference in execution could disappear without a trade.
 
