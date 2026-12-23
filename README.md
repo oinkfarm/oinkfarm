@@ -2,7 +2,15 @@
 
 I build trading systems. I’m particularly interested in the first point where a trading decision, an exchange record and an account balance stop agreeing.
 
-**[Portfolio](https://michael-celary.lemonycustard6.chatgpt.site/)** · [Paid reviews and engineering roles](https://michael-celary.lemonycustard6.chatgpt.site/work) · [Engineering notes](https://michael-celary.lemonycustard6.chatgpt.site/#writing)
+**[Portfolio](https://michael-celary.lemonycustard6.chatgpt.site/)** · [Engineering profile (PDF)](https://michael-celary.lemonycustard6.chatgpt.site/michael-celary.pdf) · [Paid reviews and roles](https://michael-celary.lemonycustard6.chatgpt.site/work) · [Writing](https://michael-celary.lemonycustard6.chatgpt.site/#writing)
+
+## Four research checks you can run
+
+Two demo accounts owed the same funding payment. The debits posted minutes apart. What looked like a difference in execution could disappear without a trade.
+
+[Move the funding clock](https://michael-celary.lemonycustard6.chatgpt.site/research) · [Remove slippage](https://michael-celary.lemonycustard6.chatgpt.site/research-fees) · [Reveal open losses](https://michael-celary.lemonycustard6.chatgpt.site/research-drawdown) · [Change a filter](https://michael-celary.lemonycustard6.chatgpt.site/research-filters)
+
+[Read the models and run the Python cross-check](https://github.com/oinkfarm/oinkfarm/tree/main/research). All 39 settings use fictional inputs. The examples show what I checked and where the evidence runs out.
 
 ## Try a failure case
 
@@ -21,6 +29,8 @@ The browser examples use synthetic data. Filter Lab also works as a standalone o
 - [The stock split that broke a backtest](https://michael-celary.lemonycustard6.chatgpt.site/stock-split) follows three unexpected entry prices back to an eight-for-one split.
 
 ## Work with me
+
+[Replay one disputed order](https://michael-celary.lemonycustard6.chatgpt.site/work#execution) or [compare a rule change](https://michael-celary.lemonycustard6.chatgpt.site/work#research). Each review includes a sample report. The [offline kit](https://michael-celary.lemonycustard6.chatgpt.site/michael-celary-checks.zip) includes the example code and tests.
 
 I’m open to engineering roles and scoped projects involving exchange integrations, order reconciliation and backtest validation. My work spans Python, Rust, JavaScript and SQL. I use AI tools for development and test against independent evidence.
 
