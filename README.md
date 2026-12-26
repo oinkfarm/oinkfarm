@@ -8,6 +8,46 @@ I’m interested in making better trading decisions, not simply writing more cod
 
 [Research](https://research.celary.eu/) · [LinkedIn](https://www.linkedin.com/in/mcelary/) · [X](https://x.com/TraderMxx)
 
+## Four decisions from my research
+
+These are questions I’ve worked on in historical research, demo trading and paper tests. The charts use fictional examples so you can reproduce the reasoning offline.
+
+### [Does waiting for a fill pay?](research/market-studies/entry-replay.md)
+
+Entry timing · Fictional example · 16 attempts · Immediate vs delayed · Cumulative net by attempt · units
+
+<picture>
+  <source media="(max-width: 559px)" srcset="research/market-studies/figures/entry-primary-phone.svg">
+  <source media="(max-width: 899px)" srcset="research/market-studies/figures/entry-primary-medium.svg">
+  <img alt="Fictional example. After 16 opportunities, waiting ends at +7 units and immediate market orders at −4." src="research/market-studies/figures/entry-primary-wide.svg">
+</picture>
+
+I wanted a better price. The replay finished ahead for a different reason. The losses it skipped outweighed the gains it missed. I kept my original entry method.
+
+[Read the calculation](research/market-studies/entry-replay.md) · [Change which orders fill](https://research.celary.eu/entry-replay#misses)
+
+### [Does a better score pick better trades?](research/market-studies/trade-ranking.md)
+
+Model scores · Fictional example · 12 trades · Two lists of six · Net units per 1,000 filled
+
+<picture>
+  <source media="(max-width: 559px)" srcset="research/market-studies/figures/ranking-primary-phone.svg">
+  <source media="(max-width: 899px)" srcset="research/market-studies/figures/ranking-primary-medium.svg">
+  <img alt="Fictional example. The model loses 1.833 units per 1,000. The technical ranking loses 0.667." src="research/market-studies/figures/ranking-primary-wide.svg">
+</picture>
+
+In this example the model picks four winners out of six. The technical ranking picks three. Both lists lose money. Two changed picks explain the entire gap.
+
+### [Should the whole market agree?](research/market-studies/market-agreement.md)
+
+The same rule avoided losses in one period and missed gains in the next. Retire the agreement filter. *Fictional example · 40 chances*.
+
+### [When is an early exit worth it?](research/market-studies/early-exits.md)
+
+Holding and closing early had the same win count. Only one came out ahead. Keep both active exits out of demo. *Fictional example · 10 calls*.
+
+[Reproduce the charts](research/market-studies/README.md) · [Explore the studies](https://research.celary.eu/studies) · [Work with me](https://research.celary.eu/work)
+
 ## What I research
 
 | Research area | Question I want to answer |
