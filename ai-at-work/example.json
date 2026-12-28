@@ -1,0 +1,22 @@
+{
+  "cases": 20,
+  "baseTime": 40,
+  "testTime": 20,
+  "baseWrong": 0,
+  "testWrong": 0,
+  "baseMiss": 0,
+  "testMiss": 0,
+  "baseWait": 0,
+  "testWait": 0,
+  "matched": true,
+  "safe": true,
+  "volume": 600,
+  "reuse": 100,
+  "hour": 30,
+  "beforeLoss": 0,
+  "afterLoss": 0,
+  "run": 60,
+  "start": 750,
+  "months": 6,
+  "sample": true
+}

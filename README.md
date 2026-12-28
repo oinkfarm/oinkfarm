@@ -1,12 +1,18 @@
 # Michael Celary
 
-**Trader · Applied AI · Entrepreneur**
+**Trader and entrepreneur · Systematic trading research · AI workflow consulting**
 
-I work at the intersection of financial markets and applied AI. My focus is finding a repeatable trading edge: turning market observations into testable ideas, comparing systematic strategies across instruments and market conditions, and using AI to accelerate research, automation and validation.
+I use AI to investigate trading ideas. I also look at what happens when an assistant hands a job back to a person. One of mine sent three completion reports for the same study. [I went looking for the other two schedules.](https://research.celary.eu/ai-finished-three-times)
 
-I’m interested in making better trading decisions, not simply writing more code. This profile brings together selected experiments, reproducible examples and the checks behind them.
+[Research](https://research.celary.eu/) · [AI at work](https://research.celary.eu/ai) · [LinkedIn](https://www.linkedin.com/in/mcelary/) · [X](https://x.com/TraderMxx)
 
-[Research](https://research.celary.eu/) · [LinkedIn](https://www.linkedin.com/in/mcelary/) · [X](https://x.com/TraderMxx)
+## Two repairs closed. Which one closed too early?
+
+A fictional workshop gets ten messages. An assistant reads “Please don’t close ticket 41 yet” and proposes closing it. Two messages later the real approval looks like a duplicate. The total on the manager’s screen still looks right.
+
+[Try the repair desk](https://research.celary.eu/ai-inbox) · [Run the test offline](ai-at-work/) · [Read the one-page implementation brief](https://research.celary.eu/Inbox-pilot-brief.pdf)
+
+I’m open to remote AI implementation and operations roles. For a paid pilot, we can start with one inbox or one handover, compare time and errors, and leave the team a test it can run again. [See the two pilots](https://research.celary.eu/ai#pilot) or [message me on LinkedIn](https://www.linkedin.com/in/mcelary/).
 
 ## Four decisions from my research
 
@@ -112,6 +118,6 @@ The browser examples use synthetic data. Filter Lab also works as a standalone o
 
 ## Let's connect
 
-My business background spans investing, real estate and business development. I’m interested in opportunities and collaborations in systematic trading, financial markets and applied AI.
+My business background spans investing, real estate and business development. I’m interested in remote roles and consulting projects in systematic trading, financial markets and AI operations. A sentence about the decision you’re trying to make is enough. Please leave customer data out.
 
 [Message me on LinkedIn](https://www.linkedin.com/in/mcelary/) · [X](https://x.com/TraderMxx)
